@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background-color: #2E3A59; 
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.app-header h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+.hamburger {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #fff;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F2C6C2;
+    color: #2E3A59;
+    min-height: 100vh;
+}
+
+#paw-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+    overflow: hidden;
+    z-index: 0;
+}
+
+.paw {
+    position: absolute;
+    width: 30px;   
+    height: 30px;
+    opacity: 0.3; 
+}
+
+.app {
+    max-width: 420px;
+    margin: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.header {
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.header p {
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.card-container {
+    position: relative;
+    height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 20px;
+    border:10px solid;
+    border-color: #FAFAFA;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 0.25rem;
+    margin-top: 2rem;
+}
+
+.action-box {
+    display: flex;            
+    align-items: center;       
+    justify-content: center;   
+    gap: 8px;                  
+    padding: 10px 15px;        
+    border-radius: 14px;
+    border: 1px solid;
+    font-weight: 600;
+    user-select: none;
+}
+
+.action-box.yes {
+    color: #fff;
+    border-color: #2E7D32;
+    background-color: rgba(46, 125, 50, 0.5);
+}
+
+.action-box.no {
+    color: #fff;
+    border-color: #C62828;
+    background-color: rgba(198, 40, 40, 0.5);
+}
