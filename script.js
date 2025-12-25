@@ -16,20 +16,20 @@ for (let i = 0; i < numPaws; i++) {
     pawContainer.appendChild(paw);
 }
 
-/*const catNames = [
+const catNames = [
   'Mochi', 'Luna', 'Whiskers', 'Oreo', 'Simba',
   'Nala', 'Peanut', 'Milo', 'Coco', 'Pumpkin'
 ];
 
 const catTraits = [
-  'Playful Curious',
-  'Sleepy Sweet',
-  'Sassy Bold',
-  'Gentle Shy',
-  'Clumsy Cute',
-  'Calm Loving',
-  'Mischievous Smart',
-  'Energetic Brave'
+  'Playful & Curious',
+  'Sleepy & Sweet',
+  'Sassy & Bold',
+  'Gentle & Shy',
+  'Clumsy & Cute',
+  'Calm & Loving',
+  'Mischievous & Smart',
+  'Energetic & Brave'
 ];
 
 function getRandomCatInfo() {
@@ -38,7 +38,7 @@ function getRandomCatInfo() {
     age: Math.floor(Math.random() * 10) + 1, // 1–10 years
     trait: catTraits[Math.floor(Math.random() * catTraits.length)]
   };
-}*/
+}
 
 // Array of cat images
 const catImages = [
@@ -95,7 +95,15 @@ function createCardStack() {
         card.style.top = `${i * 5}px`;   // slight offset for stack
         card.style.left = `${i * 5}px`;
         card.style.zIndex = maxSwipes - i;
-        card.innerHTML = `<img src="${src}" alt="Cute cat">`;
+        const catInfo = getRandomCatInfo();
+        card.innerHTML = `
+        <img src="${src}" alt="Cute cat">
+        <div class="cat-info">
+            <h3>${catInfo.name}, ${catInfo.age}</h3>
+            <p>${catInfo.trait}</p>
+        </div>
+        `;
+        //card.innerHTML = `<img src="${src}" alt="Cute cat">`;
 
         // --- Overlays ---
         const loveOverlay = document.createElement('div');
@@ -226,7 +234,7 @@ function addSwipeListeners(card, src, loveOverlay, nopeOverlay) {
 
 // --- Show summary ---
 function showSummary() {
-    cardContainer.innerHTML = ''; // remove last card
+    cardContainer.innerHTML = ''; 
 
     const summaryDiv = document.createElement('div');
     Object.assign(summaryDiv.style, {
@@ -235,8 +243,7 @@ function showSummary() {
         left: 0,
         width: '100%',
         height: '100%',
-        // Background image instead of color
-        backgroundImage: 'url("pinkbg.jpg")', // change to your image path
+        backgroundImage: 'url("pinkbg.jpg")', 
         backgroundSize: 'cover',
         backgroundRepeat: 'no-repeat',
         backgroundPosition: 'center',
@@ -251,7 +258,7 @@ function showSummary() {
     // --- White container for content ---
     const contentContainer = document.createElement('div');
     Object.assign(contentContainer.style, {
-        backgroundColor: '#ffffff', // white container
+        backgroundColor: '#ffffff', 
         borderRadius: '20px',
         padding: '30px 20px',
         boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
@@ -262,7 +269,6 @@ function showSummary() {
         width: '400px'
     });
 
-    // --- Exciting title ---
     const title = document.createElement('h2');
     title.textContent = `You liked ${likedCats.length} ${likedCats.length === 1 ? 'cat' : 'cats'}! `;
     Object.assign(title.style, {
@@ -278,7 +284,7 @@ function showSummary() {
         title.style.transform = 'scale(1)';
     }, 100);
 
-    // --- Cat images container ---
+    //Cat images container
     const container = document.createElement('div');
     Object.assign(container.style, {
         display: 'flex',
@@ -304,7 +310,7 @@ function showSummary() {
 
     contentContainer.appendChild(container);
 
-    // --- Let's Try Again button ---
+    //Let's Try Again button
     const retryBtn = document.createElement('button');
     retryBtn.textContent = "Let's Try Again! ";
     Object.assign(retryBtn.style, {
@@ -327,7 +333,7 @@ function showSummary() {
         likedCats.length = 0;
         swipeCount = 0;
         summaryDiv.remove();
-        createCardStack(); // restart card swipe
+        createCardStack(); 
     });
 
     contentContainer.appendChild(retryBtn);

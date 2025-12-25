@@ -33,6 +33,7 @@ body {
     background-color: #F2C6C2;
     color: #2E3A59;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 #paw-container {
@@ -85,6 +86,24 @@ body {
 }
 
 .card {
+    width: 85vw;         
+    max-width: 320px;      
+    height: 60vh;
+    max-height: 420px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.card img {
+    width: 100%;
+    height: 75%;
+    object-fit: cover;
+}
+
+/*.card {
     width: 100%;
     height: 100%;
     background: #fff;
@@ -99,6 +118,23 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}*/
+
+.cat-info {
+    padding: 10px 14px;
+    text-align: left;
+}
+
+.cat-info h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: #2E3A59;
+}
+
+.cat-info p {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: #777;
 }
 
 .actions {
